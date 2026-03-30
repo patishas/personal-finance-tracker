@@ -1,0 +1,13 @@
+schema: spec-driven
+
+context: |
+  Personal Finance Tracker — a full-stack web application.
+  Tech stack: TypeScript, React (frontend), Node.js + Express (backend), PostgreSQL (database), Prisma (ORM).
+  Testing: Vitest for unit tests, Playwright for E2E.
+  Auth: JWT-based authentication.
+  The app helps users track income, expenses, budgets, and financial goals with charts and reporting.
+
+proposal_rules: "Include user-facing value, scope boundaries, and success criteria."
+specs_rules: "Use Given/When/Then scenarios. Requirements must use MUST/SHOULD/MAY. Every requirement needs at least one scenario."
+design_rules: "Include data model changes, API endpoints, and any security considerations."
+tasks_rules: "Break into small, independently testable steps. Include test coverage tasks."
