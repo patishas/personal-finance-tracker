@@ -8,8 +8,9 @@ export const budgetsRouter = Router();
 budgetsRouter.use(authMiddleware);
 
 async function computeBudgetWithUtilization(budget: any, userId: string) {
-  const startDate = new Date(`${budget.month}-01`);
-  const endDate = new Date(startDate.getFullYear(), startDate.getMonth() + 1, 0);
+  const [y, m] = budget.month.split('-').map(Number);
+  const startDate = new Date(Date.UTC(y, m - 1, 1));
+  const endDate = new Date(Date.UTC(y, m, 0, 23, 59, 59, 999));
 
   const result = await prisma.transaction.aggregate({
     where: {

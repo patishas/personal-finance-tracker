@@ -20,8 +20,9 @@ dashboardRouter.get(
     try {
       const userId = req.user!.userId;
       const month = req.query.month as string;
-      const startDate = new Date(`${month}-01`);
-      const endDate = new Date(startDate.getFullYear(), startDate.getMonth() + 1, 0);
+      const [y, m] = month.split('-').map(Number);
+      const startDate = new Date(Date.UTC(y, m - 1, 1));
+      const endDate = new Date(Date.UTC(y, m, 0, 23, 59, 59, 999));
 
       const transactions = await prisma.transaction.findMany({
         where: { userId, date: { gte: startDate, lte: endDate } },
@@ -82,8 +83,9 @@ dashboardRouter.get(
     try {
       const userId = req.user!.userId;
       const month = req.query.month as string;
-      const startDate = new Date(`${month}-01`);
-      const endDate = new Date(startDate.getFullYear(), startDate.getMonth() + 1, 0);
+      const [y, m] = month.split('-').map(Number);
+      const startDate = new Date(Date.UTC(y, m - 1, 1));
+      const endDate = new Date(Date.UTC(y, m, 0, 23, 59, 59, 999));
 
       const transactions = await prisma.transaction.findMany({
         where: {
@@ -158,13 +160,11 @@ dashboardRouter.get('/trend', async (req: Request, res: Response, next: NextFunc
       months.push(`${year}-${month}`);
     }
 
-    const startDate = new Date(`${months[0]}-01`);
+    const [sy, sm] = months[0].split('-').map(Number);
+    const startDate = new Date(Date.UTC(sy, sm - 1, 1));
     const lastMonth = months[months.length - 1];
-    const endDate = new Date(
-      parseInt(lastMonth.split('-')[0]),
-      parseInt(lastMonth.split('-')[1]),
-      0
-    );
+    const [ey, em] = lastMonth.split('-').map(Number);
+    const endDate = new Date(Date.UTC(ey, em, 0, 23, 59, 59, 999));
 
     const transactions = await prisma.transaction.findMany({
       where: { userId, date: { gte: startDate, lte: endDate } },
@@ -177,7 +177,7 @@ dashboardRouter.get('/trend', async (req: Request, res: Response, next: NextFunc
 
     for (const txn of transactions) {
       const d = txn.date;
-      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
       const entry = aggregates.get(key);
       if (entry) {
         const amount = Number(txn.amount);
